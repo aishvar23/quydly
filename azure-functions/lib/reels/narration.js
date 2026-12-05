@@ -162,7 +162,7 @@ export async function narrate({ script, config, env = process.env, guard, fetchI
   const doc = { text, ...tts, words, captions, timings, durationSec };
   if (outDir) {
     fs.mkdirSync(outDir, { recursive: true });
-    const { alignment: _a, ...rest } = doc;
+    const rest = Object.fromEntries(Object.entries(doc).filter(([k]) => k !== "alignment"));
     fs.writeFileSync(path.join(outDir, "narration.json"), JSON.stringify(rest, null, 2));
   }
   return doc;

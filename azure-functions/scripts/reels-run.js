@@ -43,5 +43,6 @@ const provider = makeProvider({ config, guard, fixtureDir: fixtures });
 const fetcher = config.live ? httpFetcher() : fixtureFetcher(JSON.parse(fs.readFileSync(path.join(fixtures, "pages.json"), "utf8")));
 
 const result = await runReelJob({ story, jobDir, config, provider, fetcher, guard, render: !flag("--no-render"), logger: () => {} });
-const { props: _p, qa, report, ...rest } = result;
+const { qa, report, ...rest } = result;
+delete rest.props;
 console.log(JSON.stringify({ ...rest, jobDir, qa: qa ? qa.checks.map((c) => ({ id: c.id, pass: c.pass, problems: c.problems })) : undefined, reportStatus: report?.status ?? report?.ok }, null, 2));

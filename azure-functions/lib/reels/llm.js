@@ -57,7 +57,7 @@ export class FixtureProvider {
     const ledgerStage = priceStage || stage;
     this.guard.before(ledgerStage, 0);
     const n = (this.counts[stage] = (this.counts[stage] || 0) + 1);
-    const json = structuredClone(this._load(stage, n));
+    const json = JSON.parse(JSON.stringify(this._load(stage, n)));
     const usage = { input_tokens: estimateTokens(prompt), output_tokens: Math.min(maxTokens, estimateTokens(JSON.stringify(json))), searches: 0 };
     this.guard.after(ledgerStage, { provider: "fixture", model: "fixture-model", input_tokens: usage.input_tokens, output_tokens: usage.output_tokens, usd: 0 });
     this.calls.push({ stage, n });
