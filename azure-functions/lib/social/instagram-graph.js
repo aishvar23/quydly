@@ -101,7 +101,11 @@ export async function publishContainer({ creds, creationId, fetchImpl = fetch })
 //            synthetic id, prefixed DRYRUN-, so the publisher can be exercised
 //            end-to-end without credentials or a live post).
 // Returns { platformPostId, rawResponse }.
-export async function publish(post, { creds, slides = null, reelUrl = null, fetchImpl = fetch, sleepImpl = sleep, logger = noopLogger, dryRun = false } = {}) {
+//   reelOptions : optional REELS container params (lib/reels publisher):
+//                 { shareToFeed = true, isAiGenerated = false, coverUrl = null }.
+//                 is_ai_generated is Meta's AI self-disclosure flag on media
+//                 containers (Content Publishing guide, "AI Content").
+export async function publish(post, { creds, slides = null, reelUrl = null, reelOptions = {}, fetchImpl = fetch, sleepImpl = sleep, logger = noopLogger, dryRun = false } = {}) {
   if (!creds) throw new Error("Instagram publish: missing Graph creds");
   const caption = String(post.post_text || post.text || "");
 
@@ -110,11 +114,17 @@ export async function publish(post, { creds, slides = null, reelUrl = null, fetc
   const reel = reelUrl || post.reel_url || post.reelUrl || null;
   if (reel) {
     if (!/^https:\/\//i.test(reel)) throw new Error(`Instagram publish: reel url must be public HTTPS: ${reel}`);
-    if (dryRun) {
-      logger(JSON.stringify({ event: "ig_publish_dry_run", mode: "reel", caption_len: caption.length, ig_user_id: creds.igUserId, graph_version: creds.graphVersion, reel_url: reel }));
-      return { platformPostId: "DRYRUN-reel", rawResponse: { dryRun: true, reelUrl: reel } };
+    const extra = { media_type: "REELS", share_to_feed: reelOptions.shareToFeed === false ? "false" : "true" };
+    if (reelOptions.isAiGenerated === true) extra.is_ai_generated = "true";
+    if (reelOptions.coverUrl) {
+      if (!/^https:\/\//i.test(reelOptions.coverUrl)) throw new Error(`Instagram publish: cover url must be public HTTPS: ${reelOptions.coverUrl}`);
+      extra.cover_url = reelOptions.coverUrl;
     }
-    const creationId = await createContainer({ creds, videoUrl: reel, caption, extra: { media_type: "REELS", share_to_feed: "true" }, fetchImpl });
+    if (dryRun) {
+      logger(JSON.stringify({ event: "ig_publish_dry_run", mode: "reel", caption_len: caption.length, ig_user_id: creds.igUserId, graph_version: creds.graphVersion, reel_url: reel, container_params: extra }));
+      return { platformPostId: "DRYRUN-reel", rawResponse: { dryRun: true, reelUrl: reel, containerParams: extra } };
+    }
+    const creationId = await createContainer({ creds, videoUrl: reel, caption, extra, fetchImpl });
     await waitForContainer({ creds, containerId: creationId, fetchImpl, sleepImpl, attempts: REELS_POLL_ATTEMPTS });
     const mediaId = await publishContainer({ creds, creationId, fetchImpl });
     logger(JSON.stringify({ event: "ig_published", mode: "reel", media_id: mediaId }));

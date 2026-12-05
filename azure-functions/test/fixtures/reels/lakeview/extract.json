@@ -1,0 +1,148 @@
+{
+  "claims": [
+    {
+      "claimId": "c1",
+      "kind": "number",
+      "text": "The board approved a $2.4 billion rail extension.",
+      "value": "$2.4 billion",
+      "support": [
+        {
+          "sourceId": "s1",
+          "excerpt": "voted 7-2 on Thursday to approve a $2.4 billion rail extension"
+        },
+        {
+          "sourceId": "s3",
+          "excerpt": "authorizes a capital budget of $2.4 billion"
+        }
+      ]
+    },
+    {
+      "claimId": "c2",
+      "kind": "event",
+      "text": "The board vote was 7-2.",
+      "value": "7-2",
+      "date": "2026-12-04",
+      "support": [
+        {
+          "sourceId": "s1",
+          "excerpt": "board voted 7-2 on Thursday"
+        },
+        {
+          "sourceId": "s2",
+          "excerpt": "in a 7-2 vote by the regional authority's board"
+        }
+      ]
+    },
+    {
+      "claimId": "c3",
+      "kind": "number",
+      "text": "The line is 14 kilometres long with six new stations.",
+      "value": "14-kilometre; six new stations",
+      "support": [
+        {
+          "sourceId": "s2",
+          "excerpt": "a 14-kilometre rail line with six new stations"
+        },
+        {
+          "sourceId": "s3",
+          "excerpt": "for a 14-kilometre rail line with six new stations"
+        }
+      ]
+    },
+    {
+      "claimId": "c4",
+      "kind": "quote",
+      "text": "Chair Maria Ortiz said the line connects people to jobs.",
+      "quote": "This line connects people to jobs.",
+      "speaker": "Maria Ortiz",
+      "support": [
+        {
+          "sourceId": "s1",
+          "excerpt": "Board chair Maria Ortiz said: \"This line connects people to jobs.\""
+        },
+        {
+          "sourceId": "s3",
+          "excerpt": "Chair Maria Ortiz stated for the record: \"This line connects people to jobs.\""
+        }
+      ]
+    },
+    {
+      "claimId": "c5",
+      "kind": "event",
+      "text": "The line was first proposed in 2019.",
+      "value": "2019",
+      "date": "2019",
+      "support": [
+        {
+          "sourceId": "s2",
+          "excerpt": "The line was first proposed in 2019"
+        },
+        {
+          "sourceId": "s3",
+          "excerpt": "the project was first proposed in 2019"
+        },
+        {
+          "sourceId": "s4",
+          "excerpt": "It was first proposed in 2019"
+        }
+      ]
+    },
+    {
+      "claimId": "c6",
+      "kind": "contested",
+      "text": "The Lakeview Taxpayers League says the cost estimate has doubled since 2021.",
+      "value": "doubled since 2021",
+      "support": [
+        {
+          "sourceId": "s1",
+          "excerpt": "The Lakeview Taxpayers League said the cost estimate has doubled since 2021."
+        },
+        {
+          "sourceId": "s2",
+          "excerpt": "said the cost estimate has doubled since 2021"
+        }
+      ]
+    },
+    {
+      "claimId": "c7",
+      "kind": "number",
+      "text": "The line is expected to open in 2031.",
+      "value": "2031",
+      "date": "2031",
+      "support": [
+        {
+          "sourceId": "s2",
+          "excerpt": "they expect the line to open in 2031"
+        },
+        {
+          "sourceId": "s3",
+          "excerpt": "revenue service is targeted to open in 2031"
+        }
+      ]
+    },
+    {
+      "claimId": "c8",
+      "kind": "event",
+      "text": "Construction could begin in late 2027.",
+      "value": "2027",
+      "support": [
+        {
+          "sourceId": "s1",
+          "excerpt": "construction could begin in late 2027"
+        }
+      ]
+    },
+    {
+      "claimId": "c9",
+      "kind": "number",
+      "text": "The project will receive $900 million in federal money.",
+      "value": "$900 million",
+      "support": [
+        {
+          "sourceId": "s2",
+          "excerpt": "a federal grant of $900 million"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,11 @@
   "scripts": {
     "start": "func start",
     "lint": "eslint .",
+    "test": "node --test test/*.test.js",
+    "test:reels": "node --test test/reels-*.test.js",
+    "reels:run": "node scripts/reels-run.js",
+    "reels:approve": "node scripts/reels-approve.js",
+    "reels:publish": "node scripts/reels-publish.js",
     "test:discover": "node test/smoke-discover.js",
     "test:scraper": "node test/smoke-scraper.js",
     "test:scraper:send": "node test/send-scrape-messages.js",

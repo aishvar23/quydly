@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "verified": true,
+  "verifiedOn": "2026-12-05",
+  "notes": "USD per 1M tokens (input / output / cache hit). Anthropic list prices read on 2026-12-05 from https://docs.anthropic.com/en/docs/about-claude/pricing (Model pricing table; web search $10 per 1,000 searches). Haiku 5.5 prices are for prompts up to 100k tokens. ElevenLabs eleven_v4 at $0.08 per 1k characters from https://elevenlabs.io/pricing/api (per design v2 §3.1, read 2026-12-05). Re-verify before changing models.",
+  "anthropic": {
+    "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "models": {
+      "claude-opus-5-5": { "input": 4.0, "output": 20.0, "cacheHit": 0.2 },
+      "claude-sonnet-5-5": { "input": 2.0, "output": 10.0, "cacheHit": 0.1 },
+      "claude-haiku-5-5": { "input": 0.1, "output": 0.5, "cacheHit": 0.01 },
+      "claude-sonnet-4-6": { "input": 3.0, "output": 15.0, "cacheHit": 0.3 },
+      "claude-haiku-4-5": { "input": 1.0, "output": 5.0, "cacheHit": 0.1 },
+      "fixture-model": { "input": 0, "output": 0, "cacheHit": 0 }
+    },
+    "searchPer1000": 10.0
+  },
+  "elevenlabs": {
+    "source": "https://elevenlabs.io/pricing/api",
+    "models": {
+      "eleven_v4": { "per1kChars": 0.08 },
+      "eleven_multilingual_v2": { "per1kChars": 0.08 },
+      "fixture-voice": { "per1kChars": 0 }
+    }
+  }
+}
