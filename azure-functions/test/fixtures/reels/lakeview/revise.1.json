@@ -1,0 +1,121 @@
+{
+  "title": "Lakeview's $2.4 billion train line",
+  "beats": [
+    {
+      "id": "b1",
+      "purpose": "hook",
+      "narration": "A train line first proposed in 2019 just got its green light.",
+      "claimIds": [
+        "c5"
+      ],
+      "visual": {
+        "type": "hook_strap",
+        "data": {
+          "kicker": "LAKEVIEW",
+          "headline": "Approved, seven years on"
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "purpose": "context",
+      "narration": "On Thursday, the Lakeview Regional Transit Authority board voted 7-2 to approve a $2.4 billion rail extension. It is the biggest transit decision the region has made in years, and it ends a long fight over whether the city should build at all.",
+      "claimIds": [
+        "c1",
+        "c2"
+      ],
+      "visual": {
+        "type": "number_card",
+        "data": {
+          "eyebrow": "THE VOTE",
+          "primary": "$2.4 billion",
+          "primaryLabel": "approved budget",
+          "count": "7-2",
+          "label": "board vote"
+        }
+      }
+    },
+    {
+      "id": "b3",
+      "purpose": "rising",
+      "narration": "The plan is a 14-kilometre rail line with six new stations, running through neighbourhoods that have waited a long time for a fast way into the city centre.",
+      "claimIds": [
+        "c3"
+      ],
+      "visual": {
+        "type": "illustration",
+        "illustrative": true,
+        "data": {
+          "headline": "14 km, six new stations",
+          "subhead": "Simplified diagram, not to scale"
+        }
+      }
+    },
+    {
+      "id": "b4",
+      "purpose": "rising",
+      "narration": "Board chair Maria Ortiz made the case in one sentence. \"This line connects people to jobs.\" Supporters say shorter commutes will open up work that is out of reach today.",
+      "claimIds": [
+        "c4"
+      ],
+      "visual": {
+        "type": "quote_card",
+        "data": {
+          "eyebrow": "ON THE RECORD",
+          "quote": "This line connects people to jobs.",
+          "speaker": "Maria Ortiz",
+          "role": "Board chair"
+        }
+      }
+    },
+    {
+      "id": "b5",
+      "purpose": "turn",
+      "narration": "But not everyone is cheering. The Lakeview Taxpayers League says the cost estimate has doubled since 2021, and it wants the authority to explain where the extra money will come from before any digging starts.",
+      "claimIds": [
+        "c6"
+      ],
+      "visual": {
+        "type": "timeline",
+        "data": {
+          "eyebrow": "HOW WE GOT HERE",
+          "title": "From idea to approval",
+          "events": [
+            {
+              "label": "2019",
+              "detail": "Line first proposed"
+            },
+            {
+              "label": "2021",
+              "detail": "First cost estimate"
+            },
+            {
+              "label": "Dec 2026",
+              "detail": "Board approves, 7-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b6",
+      "purpose": "close",
+      "narration": "Officials expect the line to open in 2031, if federal funding arrives on schedule. The next test is that grant. We will follow the money, and we will tell you when it lands.",
+      "claimIds": [
+        "c7"
+      ],
+      "visual": {
+        "type": "outro",
+        "data": {
+          "line": "Know the story. Keep the receipts."
+        }
+      }
+    }
+  ],
+  "caption": "Lakeview's rail line waited seven years for a yes. Its price doubled on the way. Here's the backstory.",
+  "hashtags": [
+    "#Lakeview",
+    "#Transit",
+    "#News"
+  ]
+}

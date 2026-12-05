@@ -1,0 +1,132 @@
+{
+  "angle": "A rail line first proposed in 2019 finally wins approval \u2014 at a price critics say has doubled.",
+  "who": [
+    {
+      "name": "Lakeview Regional Transit Authority board",
+      "role": "approved the extension 7-2",
+      "claimIds": [
+        "c2"
+      ]
+    },
+    {
+      "name": "Maria Ortiz",
+      "role": "board chair",
+      "claimIds": [
+        "c4"
+      ]
+    },
+    {
+      "name": "Lakeview Taxpayers League",
+      "role": "critics of the cost",
+      "claimIds": [
+        "c6"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2019",
+      "event": "Line first proposed",
+      "claimIds": [
+        "c5"
+      ]
+    },
+    {
+      "date": "2021",
+      "event": "First cost estimate, about half today's figure",
+      "claimIds": [
+        "c6"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Board approves $2.4 billion extension, 7-2",
+      "claimIds": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "date": "2031",
+      "event": "Targeted opening",
+      "claimIds": [
+        "c7"
+      ]
+    }
+  ],
+  "howWeGotHere": {
+    "text": "Proposed in 2019, the line was reshaped before this week's vote.",
+    "claimIds": [
+      "c5"
+    ]
+  },
+  "whatChanged": {
+    "text": "The board approved a $2.4 billion budget for 14 km and six stations.",
+    "claimIds": [
+      "c1",
+      "c3"
+    ]
+  },
+  "contested": [
+    {
+      "point": "Cost",
+      "sides": [
+        "The chair says it connects people to jobs",
+        "Critics say the estimate has doubled since 2021"
+      ],
+      "claimIds": [
+        "c4",
+        "c6"
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Will federal funding arrive on schedule?"
+  ],
+  "outline": [
+    {
+      "beat": "hook",
+      "idea": "Seven years, and the price doubled",
+      "claimIds": [
+        "c5",
+        "c6"
+      ]
+    },
+    {
+      "beat": "context",
+      "idea": "The vote",
+      "claimIds": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "beat": "rising",
+      "idea": "What gets built",
+      "claimIds": [
+        "c3"
+      ]
+    },
+    {
+      "beat": "rising",
+      "idea": "The chair's case",
+      "claimIds": [
+        "c4"
+      ]
+    },
+    {
+      "beat": "turn",
+      "idea": "Critics on cost",
+      "claimIds": [
+        "c6"
+      ]
+    },
+    {
+      "beat": "close",
+      "idea": "Opening 2031",
+      "claimIds": [
+        "c7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_note": "FICTIONAL fixture story for offline tests. Lakeview, its transit authority and every person named here are invented.",
+  "id": 9001,
+  "headline": "Lakeview transit board approves $2.4 billion rail extension",
+  "summary": "The Lakeview Regional Transit Authority voted 7-2 to build a 14-kilometre rail extension with six new stations.",
+  "key_points": [
+    "Board voted 7-2",
+    "$2.4 billion cost",
+    "Opening planned for 2031"
+  ],
+  "category_id": "world",
+  "story_type": "policy",
+  "editorial_posture": "reported",
+  "video_eligible": true,
+  "consistency_score": 0.82,
+  "confidence_score": 9,
+  "article_count": 7,
+  "diversity": {
+    "domain_count": 4,
+    "label": "diverse"
+  },
+  "published_at": "2026-12-05T13:00:00Z",
+  "primary_geos": [
+    "Lakeview"
+  ],
+  "primary_entities": [
+    "Lakeview Regional Transit Authority",
+    "Maria Ortiz"
+  ],
+  "timeline_events": [
+    {
+      "date": "2019-03-01",
+      "event": "Line first proposed"
+    },
+    {
+      "date": "2021-06-01",
+      "event": "First cost estimate"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Board vote"
+    }
+  ],
+  "structured_numbers": {
+    "money": [
+      {
+        "value": "$2.4 billion"
+      }
+    ],
+    "counts": [
+      {
+        "value": "six stations"
+      }
+    ]
+  },
+  "source_documents": [
+    {
+      "url": "https://apnews.com/article/lakeview-rail-extension-vote-fixture",
+      "title": "Lakeview board approves rail extension",
+      "issuer": "apnews.com",
+      "date": "2026-12-04",
+      "quote_text": "This line connects people to jobs."
+    },
+    {
+      "url": "https://www.reddit.com/r/lakeview/comments/fixture",
+      "title": "Discussion thread",
+      "issuer": "reddit.com"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "hook": 6,
+    "arc": 8,
+    "clarity": 8,
+    "accuracy": 5,
+    "fairness": 8,
+    "voice": 7,
+    "pacing": 8,
+    "visuals": 8,
+    "ending": 8,
+    "originality": 7
+  },
+  "fixes": [
+    {
+      "beatId": "b2",
+      "problem": "$3 billion is not in the claims",
+      "fix": "Use $2.4 billion (c1)"
+    },
+    {
+      "beatId": "b1",
+      "problem": "Banned phrase and hook too long",
+      "fix": "Cut to 12 words"
+    }
+  ]
+}
