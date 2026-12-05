@@ -4,6 +4,7 @@ import { NumberCard } from "./modules/NumberCard";
 import { QuoteCard } from "./modules/QuoteCard";
 import { EvidenceShelf } from "./modules/EvidenceShelf";
 import { EvidenceVideo } from "./compositions/EvidenceVideo";
+import { NewsReel, NewsReelProps } from "./compositions/NewsReel";
 import { Thumbnail, ThumbnailProps } from "./compositions/Thumbnail";
 import type { RenderModule, VideoProps } from "./shared/types";
 
@@ -106,8 +107,34 @@ const EVIDENCE_VIDEO_DEFAULT_PROPS: VideoProps = {
   subtitles: [],
 };
 
+const NEWS_REEL_DEFAULT_PROPS: NewsReelProps = {
+  ...EVIDENCE_VIDEO_DEFAULT_PROPS,
+  totalDurationSec: 6,
+  captions: [{ start: 0, end: 3, text: "Preview caption" }],
+  captionBox: { top: 1340, left: 80, right: 146, height: 150, fontSize: 46, maxLines: 2 },
+  labels: [],
+  sourcesLine: "",
+  sourcesLineFromSec: 0,
+  labelBox: { top: 200, left: 80 },
+};
+
 const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="NewsReel"
+      component={NewsReel}
+      durationInFrames={Math.ceil(NEWS_REEL_DEFAULT_PROPS.totalDurationSec * NEWS_REEL_DEFAULT_PROPS.fps)}
+      fps={NEWS_REEL_DEFAULT_PROPS.fps}
+      width={1080}
+      height={1920}
+      defaultProps={NEWS_REEL_DEFAULT_PROPS}
+      calculateMetadata={({ props }: { props: NewsReelProps }) => ({
+        durationInFrames: Math.ceil(props.totalDurationSec * props.fps),
+        fps: props.fps,
+        width: 1080,
+        height: 1920,
+      })}
+    />
     <Composition
       id="EvidenceVideo"
       component={EvidenceVideo}
