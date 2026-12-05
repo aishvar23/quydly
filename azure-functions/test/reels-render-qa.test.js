@@ -74,7 +74,8 @@ test("renderReel: runs remotion NewsReel with props + public dir, then two-pass 
   const run = async (cmd, args, opts) => {
     calls.push({ cmd, args, opts });
     if (args.includes("null")) return { stdout: "", stderr: '{ "input_i" : "-20.1", "input_tp" : "-4.0", "input_lra" : "3.0", "input_thresh" : "-30.5", "target_offset" : "0.1" }' };
-    fs.writeFileSync(args[args.length - 1], "mp4-bytes");
+    // remotion: output is the 5th arg (remotion render <entry> <comp> <out>); ffmpeg: last arg.
+    fs.writeFileSync(cmd === "npx" ? args[4] : args[args.length - 1], "mp4-bytes");
     return { stdout: "", stderr: "" };
   };
   const out = await renderReel({ props: s.props, jobDir: s.jobDir, config: s.cfg, narrationAudio: audio, run });
