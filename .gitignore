@@ -22,3 +22,6 @@ azure-functions/sample-cards/
 
 # ig-fifa-sme: local render-eyeball output (verify-ig-football-carousel.js)
 azure-functions/.football-slides/
+
+# Reels pipeline local state (ledger, TTS cache, render jobs)
+.reels/
