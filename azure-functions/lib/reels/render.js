@@ -5,7 +5,8 @@
 //                     to the narration: a graphic starts at the first word of its
 //                     beat and ends where the next beat starts)
 //   renderReel()      npx remotion render … NewsReel → ffmpeg two-pass loudnorm to
-//                     −14 LUFS / −1.5 dBTP, AAC 48 kHz, +faststart → final.mp4
+//                     −14 LUFS / −1.5 dBTP, H.264 CRF 18 yuv420p (tv range), AAC 48 kHz,
+//                     +faststart → final.mp4
 //   buildIgCaption()  caption + Sources block + AI disclosures + hashtags
 //
 // No generative footage: a beat that asks for one is refused here even if the
@@ -43,9 +44,11 @@ function citedSources(script, facts, sources) {
   const bySource = Object.fromEntries(sources.sources.map((s) => [s.sourceId, s]));
   const ids = new Set();
   for (const b of script.beats) for (const cid of b.claimIds || []) for (const s of byClaim[cid]?.support || []) ids.add(s.sourceId);
-  return [...ids].map((id) => bySource[id]).filter(Boolean);
+  // Reference-tier sources (Wikipedia, tier D) never count, so they are never credited either.
+  return [...ids].map((id) => bySource[id]).filter((s) => s && "ABC".includes(s.tier));
 }
-const publisherName = (s) => s.publisher || s.publisherGroup || new URL(s.url).hostname;
+// Prefer a human publisher name; a bare domain falls back to the allowlist group (e.g. "AP").
+export const publisherName = (s) => (s.publisher && !/^[\w-]+(\.[\w-]+)+$/.test(s.publisher) ? s.publisher : s.publisherGroup || new URL(s.url).hostname);
 
 export function buildReelProps({ script, facts, sources, narration, config, story = {}, jobKey, audioSrc = "narration.mp3" }) {
   const gen = script.beats.filter((b) => isGenerative(b.visual));
@@ -61,7 +64,7 @@ export function buildReelProps({ script, facts, sources, narration, config, stor
     const start = i === 0 ? 0 : (timing[b.id]?.start ?? 0);
     const next = script.beats[i + 1];
     const end = next ? (timing[next.id]?.start ?? total) : total;
-    const beatSources = [...new Set((b.claimIds || []).flatMap((c) => (byClaim[c]?.support || []).map((s) => s.sourceId)))].map((id) => bySource[id]).filter(Boolean);
+    const beatSources = [...new Set((b.claimIds || []).flatMap((c) => (byClaim[c]?.support || []).map((s) => s.sourceId)))].map((id) => bySource[id]).filter((s) => s && "ABC".includes(s.tier));
     const componentType = CODE_DRAWN[b.visual.type];
     modules.push({
       moduleId: i + 1,
@@ -154,11 +157,11 @@ export function parseLoudnormJson(stderr) {
 }
 
 export async function normalizeLoudness({ input, output, config, run = execFileP }) {
-  const I = config.qa.loudnessTargetLufs, TP = config.qa.truePeakMaxDbtp - 0.5;
+  const I = config.qa.loudnessTargetLufs, TP = config.qa.truePeakMaxDbtp - 1.0;
   const ff = ffmpegPath();
   const p1 = await run(ff, ["-hide_banner", "-nostats", "-i", input, "-af", `loudnorm=I=${I}:TP=${TP}:LRA=11:print_format=json`, "-f", "null", "-"], { maxBuffer: 16 * 1024 * 1024 });
   const m = parseLoudnormJson(p1.stderr);
   const af = `loudnorm=I=${I}:TP=${TP}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
-  await run(ff, ["-hide_banner", "-y", "-i", input, "-af", af, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", output], { maxBuffer: 16 * 1024 * 1024 });
+  await run(ff, ["-hide_banner", "-y", "-i", input, "-af", af, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", String(config.render.fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", output], { maxBuffer: 16 * 1024 * 1024 });
   return output;
 }
