@@ -11,10 +11,6 @@
   ],
   "crons": [
     {
-      "path": "/api/cron/generate",
-      "schedule": "0 7 * * *"
-    },
-    {
       "path": "/api/cron/cleanup",
       "schedule": "0 3 * * *"
     },
